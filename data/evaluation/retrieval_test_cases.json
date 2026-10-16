@@ -1,0 +1,98 @@
+[
+  {
+    "question": "How many days do employees have to submit expense claims?",
+    "expected": "relevant"
+  },
+  {
+    "question": "What is the meal expense reimbursement limit?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How much can employees claim for hotel expenses?",
+    "expected": "relevant"
+  },
+  {
+    "question": "Do employees need receipts for reimbursement claims?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How long does finance take to process approved reimbursement claims?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How many days of paid leave are employees eligible for?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How many annual leave days can an employee take?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How many sick leave days are available?",
+    "expected": "relevant"
+  },
+  {
+    "question": "How early should annual leave normally be requested?",
+    "expected": "relevant"
+  },
+  {
+    "question": "When may a medical certificate be required for sick leave?",
+    "expected": "relevant"
+  },
+  {
+    "question": "What happens if an employee does not provide reimbursement receipts?",
+    "expected": "relevant"
+  },
+  {
+    "question": "What types of expenses can employees claim during approved business travel?",
+    "expected": "relevant"
+  },
+  {
+    "question": "What is the maternity leave policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the employee relocation policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the company's laptop replacement policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the employee promotion policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the company's retirement policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "How does the company calculate employee bonuses?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the company's maternity benefit eligibility?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the employee transfer policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "How many work-from-home days are employees allowed?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the employee resignation notice period?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What is the company's performance appraisal policy?",
+    "expected": "irrelevant"
+  },
+  {
+    "question": "What are the rules for employee salary increases?",
+    "expected": "irrelevant"
+  }
+]

@@ -1,5 +1,3 @@
-"""Generate grounded answers from retrieved evidence using a local Ollama LLM."""
-
 import ollama
 
 
@@ -7,34 +5,28 @@ MODEL_NAME = "llama3.2"
 
 
 def generate_answer(question, context):
-    """Ask the configured model to answer a question using only supplied context.
-
-    Args:
-        question: The user's natural-language question.
-        context: Retrieved document text and provenance formatted by the caller.
-
-    Returns:
-        The assistant message returned by Ollama.
-
-    The prompt explicitly requires an insufficiency response when the retrieved
-    evidence does not answer the question, limiting unsupported answers.
+    """
+    Generate a grounded answer using only the retrieved context.
     """
 
     prompt = f"""
 You are an enterprise knowledge assistant.
 
-Answer the user's question using ONLY the provided context.
+Answer the question using ONLY the information in the context.
 
-If the answer is not present in the context, say:
-"I don't have enough information in the provided documents."
+IMPORTANT:
+- If the answer exists in the context, give the answer directly.
+- Do not say that information is missing when the answer is present.
+- Do not use outside knowledge.
+- Do not invent facts.
 
-Context:
+CONTEXT:
 {context}
 
-Question:
+QUESTION:
 {question}
 
-Answer:
+ANSWER:
 """
 
     response = ollama.chat(
@@ -42,9 +34,12 @@ Answer:
         messages=[
             {
                 "role": "user",
-                "content": prompt
+                "content": prompt,
             }
-        ]
+        ],
+        options={
+            "temperature": 0,
+        },
     )
 
-    return response["message"]["content"]
+    return response["message"]["content"].strip()
