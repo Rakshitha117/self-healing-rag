@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ANS-001",
+    "question": "What is the deadline for submitting expense claims?",
+    "category": "reimbursement",
+    "expected_answer": "Expense claims must be submitted within 15 days of completing the business trip.",
+    "expected_answer_contains": ["15 days"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["Expense claims must be submitted within 15 days of completing the business trip."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-002",
+    "question": "How long does finance take to process approved reimbursement claims?",
+    "category": "reimbursement",
+    "expected_answer": "The finance department normally processes approved claims within 10 working days.",
+    "expected_answer_contains": ["10 working days"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["The finance department normally processes approved claims within 10 working days."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-003",
+    "question": "What is the daily meal expense limit?",
+    "category": "reimbursement",
+    "expected_answer": "Meal expenses are limited to INR 800 per day.",
+    "expected_answer_contains": ["800"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["Meal expenses are limited to INR 800 per day."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-004",
+    "question": "What is the hotel expense limit per night?",
+    "category": "reimbursement",
+    "expected_answer": "Hotel expenses are limited to INR 4000 per night.",
+    "expected_answer_contains": ["4000"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["Hotel expenses are limited to INR 4000 per night."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-005",
+    "question": "What must employees upload with reimbursement claims?",
+    "category": "reimbursement",
+    "expected_answer": "Employees must upload original receipts with every reimbursement claim.",
+    "expected_answer_contains": ["receipts"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["Employees must upload original receipts with every reimbursement claim."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-006",
+    "question": "How many days of annual leave can an employee take per year?",
+    "category": "leave",
+    "expected_answer": "Employees can take up to 18 days of annual leave per year.",
+    "expected_answer_contains": ["18"],
+    "expected_sources": ["leave_policy.txt"],
+    "supporting_quotes": ["Employees can take up to 18 days of annual leave per year."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-007",
+    "question": "How many sick leave days are employees eligible for annually?",
+    "category": "leave",
+    "expected_answer": "Employees are eligible for 6 days of sick leave per year.",
+    "expected_answer_contains": ["6"],
+    "expected_sources": ["leave_policy.txt"],
+    "supporting_quotes": ["Employees are eligible for 6 days of sick leave per year."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-008",
+    "question": "How many unused annual leave days can employees carry forward?",
+    "category": "leave",
+    "expected_answer": "Employees can carry forward a maximum of 5 unused annual leave days to the following calendar year.",
+    "expected_answer_contains": ["5"],
+    "expected_sources": ["leave_policy.txt"],
+    "supporting_quotes": ["Employees can carry forward a maximum of 5 unused annual leave days to the following calendar year."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-009",
+    "question": "How many days per week can employees work from home?",
+    "category": "wfh",
+    "expected_answer": "Employees can work from home up to 2 days per week.",
+    "expected_answer_contains": ["2"],
+    "expected_sources": ["work_from_home_policy.txt"],
+    "supporting_quotes": ["Employees can work from home up to 2 days per week."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-010",
+    "question": "What is the monthly internet allowance for eligible remote employees?",
+    "category": "benefits",
+    "expected_answer": "The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely.",
+    "expected_answer_contains": ["1000"],
+    "expected_sources": ["employee_benefits.txt"],
+    "supporting_quotes": ["The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely."],
+    "should_abstain": false
+  }
+]

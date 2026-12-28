@@ -81,7 +81,8 @@ class VectorStore:
             ``metadatas``, and ``distances`` lists.
         """
         query_embedding = self.embedding_model.encode(
-            query
+            query,
+            show_progress_bar=False
         ).tolist()
 
         results = self.collection.query(

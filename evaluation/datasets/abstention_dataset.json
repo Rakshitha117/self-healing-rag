@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ABS-001",
+    "question": "What is the company's maternity leave policy?",
+    "reason": "Maternity leave entitlement is not specified in the company leave policy.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-002",
+    "question": "What is the employee relocation reimbursement allowance?",
+    "reason": "Relocation expenses are not covered in the reimbursement or travel policy.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-003",
+    "question": "What is the company's laptop replacement policy?",
+    "reason": "Hardware replacement cycles are not documented in the enterprise handbook or benefits.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-004",
+    "question": "How does the company calculate annual employee performance bonuses?",
+    "reason": "Bonus calculations and percentages are not included in the indexed documents.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-005",
+    "question": "What is the employee resignation notice period?",
+    "reason": "Resignation and separation notice periods are not present in the indexed policies.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-006",
+    "question": "Can employees claim cryptocurrency transactions for business expenses?",
+    "reason": "Cryptocurrency is unsupported and unmentioned in reimbursement rules.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-007",
+    "question": "How many weeks of paid paternity leave can new fathers take?",
+    "reason": "Paternity leave is not documented in the leave policy.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-008",
+    "question": "What are the rules for bringing dogs or pets into the office?",
+    "reason": "Pet policies are completely out of scope of the employee handbook documents.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  }
+]

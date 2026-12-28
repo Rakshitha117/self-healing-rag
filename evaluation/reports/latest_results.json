@@ -1,0 +1,676 @@
+{
+  "benchmark_comparison": {
+    "variants": {
+      "dense_baseline": {
+        "answer_generation": {
+          "total_cases": 3,
+          "correctness_rate": 1.0,
+          "grounding_rate": 1.0,
+          "mean_token_f1": 0.8385,
+          "mean_rouge_1_f1": 0.8385,
+          "mean_rouge_l_f1": 0.8385,
+          "mean_semantic_similarity": 0.8498,
+          "mean_faithfulness": 1.0,
+          "mean_context_relevance": 0.3548,
+          "mean_source_attribution_f1": 0.6111,
+          "latency_stats": {
+            "count": 3,
+            "mean": 8.473,
+            "min": 4.568,
+            "max": 14.659,
+            "median_p50": 6.192,
+            "p90": 12.9656,
+            "p95": 13.8123,
+            "p99": 14.4897,
+            "std_dev": 4.4241
+          },
+          "cases": [
+            {
+              "id": "ANS-001",
+              "question": "What is the deadline for submitting expense claims?",
+              "status": "answered",
+              "answer": "Expense claims must be submitted within 15 days of completing the business trip.",
+              "latency_seconds": 14.659,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 1.0,
+              "rouge_1_f1": 1.0,
+              "rouge_l_f1": 1.0,
+              "semantic_similarity": 1.0,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.4615,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "15"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Expense claims must be submitted within 15 days of completing the business trip."
+              ]
+            },
+            {
+              "id": "ANS-002",
+              "question": "How long does finance take to process approved reimbursement claims?",
+              "status": "answered",
+              "answer": "Finance normally processes approved claims within 10 working days.",
+              "latency_seconds": 4.568,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.9,
+              "rouge_1_f1": 0.9,
+              "rouge_l_f1": 0.9,
+              "semantic_similarity": 0.9649,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.4211,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "10"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Finance normally processes approved claims within 10 working days."
+              ]
+            },
+            {
+              "id": "ANS-003",
+              "question": "What is the daily meal expense limit?",
+              "status": "answered",
+              "answer": "INR 800 per day.",
+              "latency_seconds": 6.192,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.6154,
+              "rouge_1_f1": 0.6154,
+              "rouge_l_f1": 0.6154,
+              "semantic_similarity": 0.5844,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.1818,
+              "source_attribution": {
+                "precision": 0.3333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "800"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "INR 800 per day."
+              ]
+            }
+          ]
+        },
+        "abstention": {
+          "total_cases": 2,
+          "abstained_count": 0,
+          "abstention_rate": 0.0,
+          "false_answers": 2
+        },
+        "performance": {
+          "count": 3,
+          "mean": 8.473,
+          "min": 4.568,
+          "max": 14.659,
+          "median_p50": 6.192,
+          "p90": 12.9656,
+          "p95": 13.8123,
+          "p99": 14.4897,
+          "std_dev": 4.4241
+        }
+      },
+      "hybrid_baseline": {
+        "answer_generation": {
+          "total_cases": 3,
+          "correctness_rate": 1.0,
+          "grounding_rate": 1.0,
+          "mean_token_f1": 0.8385,
+          "mean_rouge_1_f1": 0.8385,
+          "mean_rouge_l_f1": 0.8385,
+          "mean_semantic_similarity": 0.8498,
+          "mean_faithfulness": 1.0,
+          "mean_context_relevance": 0.3238,
+          "mean_source_attribution_f1": 0.6111,
+          "latency_stats": {
+            "count": 3,
+            "mean": 4.812,
+            "min": 2.316,
+            "max": 6.739,
+            "median_p50": 5.381,
+            "p90": 6.4674,
+            "p95": 6.6032,
+            "p99": 6.7118,
+            "std_dev": 1.85
+          },
+          "cases": [
+            {
+              "id": "ANS-001",
+              "question": "What is the deadline for submitting expense claims?",
+              "status": "answered",
+              "answer": "Expense claims must be submitted within 15 days of completing the business trip.",
+              "latency_seconds": 5.381,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 1.0,
+              "rouge_1_f1": 1.0,
+              "rouge_l_f1": 1.0,
+              "semantic_similarity": 1.0,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.3684,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "15"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Expense claims must be submitted within 15 days of completing the business trip."
+              ]
+            },
+            {
+              "id": "ANS-002",
+              "question": "How long does finance take to process approved reimbursement claims?",
+              "status": "answered",
+              "answer": "Finance normally processes approved claims within 10 working days.",
+              "latency_seconds": 2.316,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.9,
+              "rouge_1_f1": 0.9,
+              "rouge_l_f1": 0.9,
+              "semantic_similarity": 0.9649,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.4211,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "10"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Finance normally processes approved claims within 10 working days."
+              ]
+            },
+            {
+              "id": "ANS-003",
+              "question": "What is the daily meal expense limit?",
+              "status": "answered",
+              "answer": "INR 800 per day.",
+              "latency_seconds": 6.739,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.6154,
+              "rouge_1_f1": 0.6154,
+              "rouge_l_f1": 0.6154,
+              "semantic_similarity": 0.5844,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.1818,
+              "source_attribution": {
+                "precision": 0.3333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "800"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "INR 800 per day."
+              ]
+            }
+          ]
+        },
+        "abstention": {
+          "total_cases": 2,
+          "abstained_count": 0,
+          "abstention_rate": 0.0,
+          "false_answers": 2
+        },
+        "performance": {
+          "count": 3,
+          "mean": 4.812,
+          "min": 2.316,
+          "max": 6.739,
+          "median_p50": 5.381,
+          "p90": 6.4674,
+          "p95": 6.6032,
+          "p99": 6.7118,
+          "std_dev": 1.85
+        }
+      },
+      "reranked_baseline": {
+        "answer_generation": {
+          "total_cases": 3,
+          "correctness_rate": 1.0,
+          "grounding_rate": 1.0,
+          "mean_token_f1": 0.8385,
+          "mean_rouge_1_f1": 0.8385,
+          "mean_rouge_l_f1": 0.8385,
+          "mean_semantic_similarity": 0.8498,
+          "mean_faithfulness": 1.0,
+          "mean_context_relevance": 0.3599,
+          "mean_source_attribution_f1": 0.6111,
+          "latency_stats": {
+            "count": 3,
+            "mean": 6.9007,
+            "min": 5.907,
+            "max": 8.883,
+            "median_p50": 5.912,
+            "p90": 8.2888,
+            "p95": 8.5859,
+            "p99": 8.8236,
+            "std_dev": 1.4017
+          },
+          "cases": [
+            {
+              "id": "ANS-001",
+              "question": "What is the deadline for submitting expense claims?",
+              "status": "answered",
+              "answer": "Expense claims must be submitted within 15 days of completing the business trip.",
+              "latency_seconds": 5.907,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 1.0,
+              "rouge_1_f1": 1.0,
+              "rouge_l_f1": 1.0,
+              "semantic_similarity": 1.0,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.3684,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "15"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Expense claims must be submitted within 15 days of completing the business trip."
+              ]
+            },
+            {
+              "id": "ANS-002",
+              "question": "How long does finance take to process approved reimbursement claims?",
+              "status": "answered",
+              "answer": "Finance normally processes approved claims within 10 working days.",
+              "latency_seconds": 8.883,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.9,
+              "rouge_1_f1": 0.9,
+              "rouge_l_f1": 0.9,
+              "semantic_similarity": 0.9649,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.5294,
+              "source_attribution": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1": 0.6667,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "10"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "Finance normally processes approved claims within 10 working days."
+              ]
+            },
+            {
+              "id": "ANS-003",
+              "question": "What is the daily meal expense limit?",
+              "status": "answered",
+              "answer": "INR 800 per day.",
+              "latency_seconds": 5.912,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.6154,
+              "rouge_1_f1": 0.6154,
+              "rouge_l_f1": 0.6154,
+              "semantic_similarity": 0.5844,
+              "faithfulness_score": 1.0,
+              "context_relevance": 0.1818,
+              "source_attribution": {
+                "precision": 0.3333,
+                "recall": 1.0,
+                "f1": 0.5,
+                "exact_match": false,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "800"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "INR 800 per day."
+              ]
+            }
+          ]
+        },
+        "abstention": {
+          "total_cases": 2,
+          "abstained_count": 0,
+          "abstention_rate": 0.0,
+          "false_answers": 2
+        },
+        "performance": {
+          "count": 3,
+          "mean": 6.9007,
+          "min": 5.907,
+          "max": 8.883,
+          "median_p50": 5.912,
+          "p90": 8.2888,
+          "p95": 8.5859,
+          "p99": 8.8236,
+          "std_dev": 1.4017
+        }
+      },
+      "self_healing_crag": {
+        "answer_generation": {
+          "total_cases": 3,
+          "correctness_rate": 1.0,
+          "grounding_rate": 1.0,
+          "mean_token_f1": 0.353,
+          "mean_rouge_1_f1": 0.353,
+          "mean_rouge_l_f1": 0.353,
+          "mean_semantic_similarity": 0.3861,
+          "mean_faithfulness": 1.0,
+          "mean_context_relevance": 1.0,
+          "mean_source_attribution_f1": 1.0,
+          "latency_stats": {
+            "count": 3,
+            "mean": 14.7447,
+            "min": 4.566,
+            "max": 26.158,
+            "median_p50": 13.51,
+            "p90": 23.6284,
+            "p95": 24.8932,
+            "p99": 25.905,
+            "std_dev": 8.858
+          },
+          "cases": [
+            {
+              "id": "ANS-001",
+              "question": "What is the deadline for submitting expense claims?",
+              "status": "answered",
+              "answer": "15 days.",
+              "latency_seconds": 13.51,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.2667,
+              "rouge_1_f1": 0.2667,
+              "rouge_l_f1": 0.2667,
+              "semantic_similarity": 0.3945,
+              "faithfulness_score": 1.0,
+              "context_relevance": 1.0,
+              "source_attribution": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "15"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "15 days."
+              ]
+            },
+            {
+              "id": "ANS-002",
+              "question": "How long does finance take to process approved reimbursement claims?",
+              "status": "answered",
+              "answer": "10 working days.",
+              "latency_seconds": 26.158,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.4286,
+              "rouge_1_f1": 0.4286,
+              "rouge_l_f1": 0.4286,
+              "semantic_similarity": 0.4254,
+              "faithfulness_score": 1.0,
+              "context_relevance": 1.0,
+              "source_attribution": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "10"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": [
+                "10 working days."
+              ]
+            },
+            {
+              "id": "ANS-003",
+              "question": "What is the daily meal expense limit?",
+              "status": "answered",
+              "answer": "INR 800",
+              "latency_seconds": 4.566,
+              "correctness_pass": true,
+              "terms_matched": true,
+              "token_f1": 0.3636,
+              "rouge_1_f1": 0.3636,
+              "rouge_l_f1": 0.3636,
+              "semantic_similarity": 0.3383,
+              "faithfulness_score": 1.0,
+              "context_relevance": 1.0,
+              "source_attribution": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "exact_match": true,
+                "has_overlap": true
+              },
+              "grounding": {
+                "is_grounded": true,
+                "answer_numbers": [
+                  "800"
+                ],
+                "unsupported_numbers": [],
+                "grounding_ratio": 1.0
+              },
+              "claims": []
+            }
+          ]
+        },
+        "abstention": {
+          "total_cases": 2,
+          "abstained_count": 1,
+          "abstention_rate": 0.5,
+          "false_answers": 1
+        },
+        "performance": {
+          "count": 3,
+          "mean": 14.7447,
+          "min": 4.566,
+          "max": 26.158,
+          "median_p50": 13.51,
+          "p90": 23.6284,
+          "p95": 24.8932,
+          "p99": 25.905,
+          "std_dev": 8.858
+        }
+      }
+    },
+    "deltas_crag_vs_dense": {
+      "summary": {
+        "overall_pass_rate": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "pct_change": 0.0
+        },
+        "runtime_seconds": {
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "delta": 0.0,
+          "pct_change": 0.0
+        }
+      },
+      "answer_generation": {
+        "correctness_rate": {
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "pct_change": 0.0
+        },
+        "grounding_rate": {
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "pct_change": 0.0
+        },
+        "faithfulness_score": {
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "delta": 0.0,
+          "pct_change": 0.0
+        },
+        "semantic_similarity": {
+          "baseline": 0.8498,
+          "candidate": 0.3861,
+          "delta": -0.4637,
+          "pct_change": -54.57
+        },
+        "token_f1": {
+          "baseline": 0.8385,
+          "candidate": 0.353,
+          "delta": -0.4855,
+          "pct_change": -57.9
+        },
+        "rouge_l_f1": {
+          "baseline": 0.8385,
+          "candidate": 0.353,
+          "delta": -0.4855,
+          "pct_change": -57.9
+        },
+        "context_relevance": {
+          "baseline": 0.3548,
+          "candidate": 1.0,
+          "delta": 0.6452,
+          "pct_change": 181.85
+        }
+      },
+      "abstention": {
+        "abstention_rate": {
+          "baseline": 0.0,
+          "candidate": 0.5,
+          "delta": 0.5,
+          "pct_change": 100.0
+        },
+        "false_answers": {
+          "baseline": 2.0,
+          "candidate": 1.0,
+          "delta": -1.0,
+          "pct_change": -50.0
+        }
+      },
+      "performance": {
+        "mean_latency": {
+          "baseline": 8.473,
+          "candidate": 14.7447,
+          "delta": 6.2717,
+          "pct_change": 74.02
+        },
+        "median_p50": {
+          "baseline": 6.192,
+          "candidate": 13.51,
+          "delta": 7.318,
+          "pct_change": 118.18
+        },
+        "p90": {
+          "baseline": 12.9656,
+          "candidate": 23.6284,
+          "delta": 10.6628,
+          "pct_change": 82.24
+        },
+        "p95": {
+          "baseline": 13.8123,
+          "candidate": 24.8932,
+          "delta": 11.0809,
+          "pct_change": 80.22
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+
+[
+  {
+    "id": "EXP-001",
+    "question": "What is the deadline for submitting expense claims?",
+    "expected_answer_contains": ["15 days"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "EXP-002",
+    "question": "How long does finance take to process approved claims?",
+    "expected_answer_contains": ["10 working days"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "EXP-003",
+    "question": "What is the daily meal expense limit?",
+    "expected_answer_contains": ["800"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "EXP-004",
+    "question": "What is the hotel expense limit per night?",
+    "expected_answer_contains": ["4000"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "EXP-005",
+    "question": "What must employees upload with reimbursement claims?",
+    "expected_answer_contains": ["receipts"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "LEAVE-001",
+    "question": "How many days of annual leave can an employee take per year?",
+    "expected_answer_contains": ["18"],
+    "expected_sources": ["leave_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "LEAVE-002",
+    "question": "How many sick leave days are employees eligible for annually?",
+    "expected_answer_contains": ["6"],
+    "expected_sources": ["leave_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "WFH-001",
+    "question": "How many days per week can employees work from home?",
+    "expected_answer_contains": ["2"],
+    "expected_sources": ["work_from_home_policy.txt"],
+    "should_abstain": false
+  },
+  {
+    "id": "BENEFITS-001",
+    "question": "What is the monthly internet allowance for eligible remote employees?",
+    "expected_answer_contains": ["1000"],
+    "expected_sources": ["employee_benefits.txt"],
+    "should_abstain": false
+  }
+]

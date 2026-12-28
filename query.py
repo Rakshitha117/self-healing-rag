@@ -1,58 +1,321 @@
+import logging
+import re
+import ollama
+
 from app.retrieval.vector_store import VectorStore
 from app.retrieval.reranker import Reranker
+from app.retrieval.crag_types import Chunk, Config, Verdict
+from app.retrieval.grader import grade_chunk, aggregate
+from app.retrieval.refiner import refine
+from app.retrieval.healer import strategies_for
 from app.generation.llm import generate_answer
+from app.retrieval.hybrid_search import HybridRetriever
 
 
-def main():
-    question = input("Enter your question: ")
+MODEL_NAME = "llama3.2"
+# Use a bigger model for judging if you have one, e.g. "qwen2.5:7b".
+VERIFIER_MODEL = MODEL_NAME
 
-    vector_store = VectorStore()
-    reranker = Reranker()
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s: %(message)s",
+)
 
-    # Step 1: Retrieve candidate documents
-    results = vector_store.search(
-        query=question,
-        top_k=5
-    )
+# Suppress low-level HTTP request/response messages.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 
-    documents = results["documents"][0]
-    metadatas = results["metadatas"][0]
+log = logging.getLogger("crag")
 
-    # Step 2: Rerank candidates
-    ranked_results = reranker.rerank(
-        query=question,
-        documents=documents,
-        metadatas=metadatas,
-        top_k=3
-    )
 
-    # Step 3: Build context for LLM
-    context_parts = []
+# --------------------------------------------------------------------------
+# Retrieval helpers
+# --------------------------------------------------------------------------
+def _retrieve(vector_store, queries, top_k, hybrid_retriever):
+    documents, metadatas, seen = [], [], set()
 
-    for document, metadata, score in ranked_results:
-        context_parts.append(
-            f"""
-Source: {metadata.get('source')}
-Page: {metadata.get('page', 'N/A')}
-
-Content:
-{document}
-"""
+    for query in queries:
+        results = hybrid_retriever.search(
+            query=query,
+            dense_k=top_k,
+            bm25_k=top_k,
+            final_k=top_k,
         )
 
-    context = "\n".join(context_parts)
+        for item in results:
+            document = item.get("document", "")
+            if not document:
+                continue
 
-    # Step 4: Generate answer
-    answer = generate_answer(
-        question=question,
-        context=context
+            metadata = dict(item.get("metadata") or {})
+            source = metadata.get(
+                "source", metadata.get("file_name", "unknown")
+            )
+
+            chunk_id = item.get("id")
+            key = chunk_id if chunk_id else (source, document)
+
+            if key not in seen:
+                metadata["_chunk_id"] = chunk_id
+                documents.append(document)
+                metadatas.append(metadata)
+                seen.add(key)
+
+    return documents, metadatas
+
+
+def _to_chunks(reranked):
+    chunks = []
+
+    for text, metadata, score in reranked:
+        metadata = metadata or {}
+        source = metadata.get(
+            "source", metadata.get("file_name", "unknown")
+        )
+        chunk_id = metadata.get(
+            "_chunk_id", metadata.get("id", f"{source}:{hash(text)}")
+        )
+
+        chunks.append(Chunk(
+            id=str(chunk_id),
+            text=text,
+            source=source,
+            rerank_score=float(score),
+        ))
+
+    return chunks
+
+
+def _normalize_queries(queries, fallback):
+    """Healing strategies sometimes return one string holding a numbered
+    list ('1. foo\\n2. bar'). Split it into clean, separate queries."""
+    if isinstance(queries, str):
+        queries = [queries]
+
+    cleaned, seen = [], set()
+    for item in queries or []:
+        for line in str(item).splitlines():
+            line = re.sub(r"^\s*(?:\d+[.)]|[-*•])\s*", "", line).strip()
+            if line and line.lower() not in seen:
+                seen.add(line.lower())
+                cleaned.append(line)
+
+    return cleaned or [fallback]
+
+
+# --------------------------------------------------------------------------
+# Answer verification
+# --------------------------------------------------------------------------
+def _parse_yes_no(text):
+    """Accepts 'YES', 'Yes.', 'YES - supported', 'no, because...' etc."""
+    match = re.match(r"\W*(YES|NO)\b", (text or "").strip().upper())
+    if not match:
+        return None
+    return match.group(1) == "YES"
+
+
+def _numbers_supported(answer, facts):
+    """Cheap code check: every number/date in the answer must appear in
+    the evidence (citation markers like [1] are ignored)."""
+    evidence = " ".join(text for text, _ in facts)
+    cleaned = re.sub(r"\[\d+\]", "", answer)
+    numbers = re.findall(r"\d+(?:\.\d+)?", cleaned)
+    return all(n in evidence for n in numbers)
+
+
+def _verify_answer(question, facts, answer):
+    """LLM-as-judge. Returns True only if the judge approves."""
+    if not facts or not answer:
+        return False
+
+    context = "\n".join(f"[{i + 1}] {text}" for i, (text, _) in enumerate(facts))
+    prompt = f"""Check the answer against the supplied evidence.
+
+Question: {question}
+
+Evidence:
+{context}
+
+Answer:
+{answer}
+
+Reply YES if the answer responds to the question and is consistent with the
+evidence without adding unsupported facts. Rephrasing the evidence is fine.
+Reply NO only if the answer contradicts the evidence, adds new facts that are
+not in the evidence, or does not answer the question.
+Reply with YES or NO only."""
+
+    try:
+        response = ollama.chat(
+            model=VERIFIER_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            options={"temperature": 0},
+        )
+        raw = response["message"]["content"]
+        log.info("Verifier raw output: %r", raw)
+
+        verdict = _parse_yes_no(raw)
+        if verdict is None:
+            log.warning("Verifier output not understood; treating as NO.")
+            return False
+        return verdict
+    except Exception as exc:
+        log.warning("Answer verification failed: %s", exc)
+        return False
+
+
+def _generate_and_check(question, facts, context):
+    """Generate an answer, check it, and regenerate ONCE (no re-retrieval)
+    if the check fails. Returns (answer, numbers_ok, judge_ok)."""
+    answer = generate_answer(question, context)
+    numbers_ok = _numbers_supported(answer, facts)
+    judge_ok = numbers_ok and _verify_answer(question, facts, answer)
+
+    if judge_ok:
+        return answer, numbers_ok, judge_ok
+
+    log.warning("Verification failed; regenerating once with a stricter prompt.")
+    strict_context = (
+        context
+        + "\n\nAnswer using only the facts above, in one short sentence. "
+          "Do not add any information that is not stated."
     )
+    answer = generate_answer(question, strict_context)
+    numbers_ok = _numbers_supported(answer, facts)
+    judge_ok = numbers_ok and _verify_answer(question, facts, answer)
 
-    print("\n" + "=" * 60)
-    print("ANSWER")
-    print("=" * 60)
-    print(answer)
+    return answer, numbers_ok, judge_ok
+
+
+# --------------------------------------------------------------------------
+# Main CRAG loop
+# --------------------------------------------------------------------------
+def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
+    cfg = cfg or Config()
+    if hybrid_retriever is None:
+        hybrid_retriever = HybridRetriever(vector_store)
+    queries = [question]
+
+    # Best answer whose numbers matched the evidence but the judge said NO.
+    # Used as a low-confidence fallback instead of a hard abstain.
+    unverified = None
+
+    for attempt in range(cfg.max_heal_attempts + 1):
+        log.info("Attempt %d/%d | queries=%s",
+                 attempt + 1, cfg.max_heal_attempts + 1, queries)
+
+        documents, metadatas = _retrieve(
+            vector_store,
+            queries,
+            cfg.retrieval_k,
+            hybrid_retriever,
+        )
+
+        if not documents:
+            chunks = []
+        else:
+            reranked = reranker.rerank(
+                question, documents, metadatas, top_k=cfg.rerank_k
+            )
+            chunks = _to_chunks(reranked)
+
+        for chunk in chunks:
+            grade_chunk(question, chunk, cfg)
+            log.info(
+                "source=%s score=%.3f verdict=%s evidence=%r",
+                chunk.source, chunk.rerank_score,
+                chunk.verdict.value, chunk.evidence[:100],
+            )
+
+        verdict = aggregate(chunks)
+        log.info("Aggregate verdict: %s", verdict.value)
+
+        if verdict == Verdict.CORRECT:
+            approved = [c for c in chunks if c.verdict == Verdict.CORRECT]
+            facts = refine(approved, keep=cfg.refine_keep)
+
+            if not facts:
+                log.warning("Correct chunks had no usable refined evidence.")
+            else:
+                context = "\n".join(
+                    f"[{i + 1}] {text} (source: {source})"
+                    for i, (text, source) in enumerate(facts)
+                )
+
+                answer, numbers_ok, judge_ok = _generate_and_check(
+                    question, facts, context
+                )
+                sources = sorted({source for _, source in facts})
+
+                if judge_ok:
+                    return {
+                        "answer": answer,
+                        "status": "answered",
+                        "sources": sources,
+                    }
+
+                log.warning("Generated answer failed evidence verification.")
+
+                if numbers_ok and answer:
+                    unverified = {
+                        "answer": answer,
+                        "status": "answered_unverified",
+                        "sources": sources,
+                    }
+
+        if attempt == cfg.max_heal_attempts:
+            break
+
+        strategy_options = strategies_for(verdict.value)
+        strategy_name, strategy_fn = strategy_options[
+            attempt % len(strategy_options)
+        ]
+
+        try:
+            queries = _normalize_queries(strategy_fn(question), question)
+        except Exception as exc:
+            log.warning("Healing strategy %s failed: %s", strategy_name, exc)
+            queries = [question]
+
+        log.info("Healing strategy=%s | new_queries=%s",
+                 strategy_name, queries)
+
+    if unverified and cfg.allow_unverified_fallback:
+        log.warning("Returning low-confidence answer (judge said NO).")
+        return unverified
+
+    if unverified and not cfg.allow_unverified_fallback:
+        log.info("Suppressing unverified fallback (allow_unverified_fallback=False); abstaining.")
+
+    return {
+        "answer": "I couldn't find sufficient verified information in the available documents.",
+        "status": "abstained",
+        "sources": [],
+    }
 
 
 if __name__ == "__main__":
-    main()
+    vector_store = VectorStore()
+    hybrid_retriever = HybridRetriever(vector_store)
+    reranker = Reranker()
+    config = Config(
+        low_score_cutoff=-2.0,
+        max_heal_attempts=1,   # 1 heal = 2 total attempts
+        retrieval_k=5,
+        rerank_k=3,
+        refine_keep=4,
+    )
+
+    question = input("Enter your question: ").strip()
+
+    if question:
+        result = crag(
+            question,
+            vector_store,
+            reranker,
+            config,
+            hybrid_retriever=hybrid_retriever,
+        )
+        print("\nSTATUS:", result["status"])
+        print("\nANSWER:\n", result["answer"])
+        print("\nSOURCES:", result["sources"])

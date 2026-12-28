@@ -1,14 +1,30 @@
-langchain
-langchain-community
-langchain-text-splitters
-chromadb
-sentence-transformers
-ollama
-pypdf
-python-dotenv
-fastapi
-uvicorn
+# Core LangChain stack (pinned to verified versions)
+langchain==1.4.0
+langchain-core==1.6.2
+langchain-community==0.4.2
+langchain-ollama==1.1.0
+langchain-text-splitters==1.1.2
 
-pytesseract
-python-docx
-PyMuPDF
+# Retrieval, embeddings, and vector storage
+chromadb==1.5.9
+pysqlite3-binary==0.5.4.post2
+sentence-transformers==6.0.1
+rank-bm25==0.2.2
+
+# Local LLM client
+ollama==0.6.2
+
+# Document ingestion & OCR
+pypdf==6.18.0
+PyMuPDF==1.28.2
+python-docx==1.2.0
+pytesseract==0.3.13
+Pillow==12.3.0
+pandas==2.3.3
+
+# API & configuration
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.3
