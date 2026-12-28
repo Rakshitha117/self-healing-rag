@@ -9,6 +9,13 @@ from app.retrieval.grader import grade_chunk, aggregate
 from app.retrieval.refiner import refine
 from app.retrieval.healer import strategies_for
 from app.generation.llm import generate_answer
+from app.guardrails import (
+    GuardrailAction,
+    build_abstention_response,
+    validate_context,
+    validate_input,
+    validate_output,
+)
 from app.retrieval.hybrid_search import HybridRetriever
 
 
@@ -194,7 +201,36 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
     cfg = cfg or Config()
     if hybrid_retriever is None:
         hybrid_retriever = HybridRetriever(vector_store)
-    queries = [question]
+
+    guardrail_report = {
+        "enabled": cfg.enable_guardrails,
+        "input_action": GuardrailAction.ALLOW.value,
+        "input_flags": [],
+        "pii_redacted": {},
+        "context_flags": [],
+        "output_action": None,
+        "output_flags": [],
+    }
+
+    active_question = question
+    if cfg.enable_guardrails:
+        in_res = validate_input(question, redact_pii_enabled=cfg.redact_pii)
+        guardrail_report["input_action"] = in_res.action.value
+        guardrail_report["input_flags"] = in_res.flags
+        guardrail_report["pii_redacted"] = in_res.pii_detected
+
+        if not in_res.passed:
+            log.warning("Input guardrail blocked query: flags=%s", in_res.flags)
+            return {
+                "answer": "Your request was blocked by safety guardrails: "
+                + (in_res.reasons[0] if in_res.reasons else "Invalid or unsafe query."),
+                "status": "blocked",
+                "sources": [],
+                "guardrails": guardrail_report,
+            }
+        active_question = in_res.sanitized_query
+
+    queries = [active_question]
 
     # Best answer whose numbers matched the evidence but the judge said NO.
     # Used as a low-confidence fallback instead of a hard abstain.
@@ -215,12 +251,33 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
             chunks = []
         else:
             reranked = reranker.rerank(
-                question, documents, metadatas, top_k=cfg.rerank_k
+                active_question, documents, metadatas, top_k=cfg.rerank_k
             )
             chunks = _to_chunks(reranked)
 
         for chunk in chunks:
-            grade_chunk(question, chunk, cfg)
+            if cfg.enable_guardrails:
+                ctx_res = validate_context(
+                    active_question,
+                    chunk.text,
+                    rerank_score=chunk.rerank_score,
+                    min_rerank_score=cfg.low_score_cutoff,
+                )
+                if ctx_res.flags:
+                    for flag in ctx_res.flags:
+                        if flag not in guardrail_report["context_flags"]:
+                            guardrail_report["context_flags"].append(flag)
+                chunk.text = ctx_res.sanitized_text
+                if not ctx_res.passed:
+                    chunk.verdict = Verdict.INCORRECT
+                    chunk.evidence = ""
+                    log.info(
+                        "source=%s score=%.3f blocked_by_context_guard=%s",
+                        chunk.source, chunk.rerank_score, ctx_res.flags,
+                    )
+                    continue
+
+            grade_chunk(active_question, chunk, cfg)
             log.info(
                 "source=%s score=%.3f verdict=%s evidence=%r",
                 chunk.source, chunk.rerank_score,
@@ -243,15 +300,41 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
                 )
 
                 answer, numbers_ok, judge_ok = _generate_and_check(
-                    question, facts, context
+                    active_question, facts, context
                 )
                 sources = sorted({source for _, source in facts})
+                evidence_texts = [text for text, _ in facts]
+
+                if cfg.enable_guardrails:
+                    out_res = validate_output(
+                        answer,
+                        evidence_texts,
+                        cited_sources=sources,
+                        allowed_sources=sources,
+                    )
+                    guardrail_report["output_action"] = out_res.action.value
+                    guardrail_report["output_flags"] = out_res.flags
+                    if not out_res.passed:
+                        log.warning(
+                            "Output guardrail rejected answer: action=%s flags=%s",
+                            out_res.action.value, out_res.flags,
+                        )
+                        if out_res.action == GuardrailAction.BLOCK:
+                            return {
+                                "answer": out_res.verified_answer,
+                                "status": "blocked",
+                                "sources": [],
+                                "guardrails": guardrail_report,
+                            }
+                        judge_ok = False
+                        numbers_ok = False
 
                 if judge_ok:
                     return {
                         "answer": answer,
                         "status": "answered",
                         "sources": sources,
+                        "guardrails": guardrail_report,
                     }
 
                 log.warning("Generated answer failed evidence verification.")
@@ -261,6 +344,7 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
                         "answer": answer,
                         "status": "answered_unverified",
                         "sources": sources,
+                        "guardrails": guardrail_report,
                     }
 
         if attempt == cfg.max_heal_attempts:
@@ -272,10 +356,12 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
         ]
 
         try:
-            queries = _normalize_queries(strategy_fn(question), question)
+            queries = _normalize_queries(
+                strategy_fn(active_question), active_question
+            )
         except Exception as exc:
             log.warning("Healing strategy %s failed: %s", strategy_name, exc)
-            queries = [question]
+            queries = [active_question]
 
         log.info("Healing strategy=%s | new_queries=%s",
                  strategy_name, queries)
@@ -288,9 +374,10 @@ def crag(question, vector_store, reranker, cfg=None, hybrid_retriever=None):
         log.info("Suppressing unverified fallback (allow_unverified_fallback=False); abstaining.")
 
     return {
-        "answer": "I couldn't find sufficient verified information in the available documents.",
+        "answer": build_abstention_response(),
         "status": "abstained",
         "sources": [],
+        "guardrails": guardrail_report,
     }
 
 

@@ -110,5 +110,67 @@
     "expected_sources": ["employee_benefits.txt"],
     "expected_chunk_ids": ["employee_benefits.txt_2"],
     "relevant_passages": ["The health insurance plan covers the employee and eligible dependents."]
+  },
+  {
+    "id": "RET-015",
+    "question": "If I lose my paper invoices from a client trip, will my payout still be approved?",
+    "category": "reimbursement_paraphrase",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "relevant_passages": ["Claims without supporting receipts may be rejected."]
+  },
+  {
+    "id": "RET-016",
+    "question": "How far ahead must I ask before taking planned vacation days?",
+    "category": "leave_paraphrase",
+    "expected_sources": ["leave_policy.txt"],
+    "relevant_passages": ["Leave should normally be requested at least 3 working days in advance."]
+  },
+  {
+    "id": "RET-017",
+    "question": "Do public holidays reduce my yearly annual leave quota?",
+    "category": "leave_paraphrase",
+    "expected_sources": ["leave_policy.txt"],
+    "relevant_passages": ["Public holidays are separate from the employee's annual leave entitlement."]
+  },
+  {
+    "id": "RET-018",
+    "question": "When do I need to hand back my company laptop and gear if I exit the firm?",
+    "category": "benefits_paraphrase",
+    "expected_sources": ["employee_benefits.txt"],
+    "relevant_passages": ["Employees who leave the company must return company equipment before their final working day."]
+  },
+  {
+    "id": "RET-019",
+    "question": "When can I enroll my family members onto my health plan?",
+    "category": "benefits_paraphrase",
+    "expected_sources": ["employee_benefits.txt"],
+    "relevant_passages": ["Employees can add eligible dependents during the annual benefits enrollment period."]
+  },
+  {
+    "id": "RET-020",
+    "question": "How much notice is needed in the portal before working remotely on a regular day?",
+    "category": "wfh_paraphrase",
+    "expected_sources": ["work_from_home_policy.txt"],
+    "relevant_passages": ["Employees must request work-from-home approval through the employee portal at least one working day before the planned work-from-home date."]
+  },
+  {
+    "id": "RET-021",
+    "question": "Who approves unexpected remote-work requests and can WFH ever be revoked?",
+    "category": "wfh_multi_part",
+    "expected_sources": ["work_from_home_policy.txt"],
+    "relevant_passages": [
+      "Emergency work-from-home requests can be approved by the reporting manager.",
+      "Work-from-home privileges may be suspended if an employee repeatedly fails to meet performance or attendance expectations."
+    ]
+  },
+  {
+    "id": "RET-022",
+    "question": "Compare the internet stipend for remote employees with the daily business meal cap.",
+    "category": "multi_hop",
+    "expected_sources": ["employee_benefits.txt", "reimbursement_policy.txt"],
+    "relevant_passages": [
+      "The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely.",
+      "Meal expenses are limited to INR 800 per day."
+    ]
   }
 ]

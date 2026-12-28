@@ -27,3 +27,5 @@ class Config:
     rerank_k: int = 3
     refine_keep: int = 4
     allow_unverified_fallback: bool = True
+    enable_guardrails: bool = True
+    redact_pii: bool = True

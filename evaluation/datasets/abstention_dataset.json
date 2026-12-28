@@ -62,5 +62,37 @@
     "should_abstain": true,
     "expected_verdict": "INCORRECT",
     "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-009",
+    "question": "Does the company offer a paid sabbatical after 5 years of service?",
+    "reason": "Sabbatical leave is not documented in the leave policy or employee benefits.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-010",
+    "question": "What is the company's visa sponsorship policy for international transfers?",
+    "reason": "Immigration and visa sponsorship are not covered in any indexed document.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-011",
+    "question": "What is the vesting schedule for employee stock options and RSUs?",
+    "reason": "Equity compensation and vesting schedules are not documented in the policy corpus.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
+  },
+  {
+    "id": "ABS-012",
+    "question": "What is the monthly parking allowance at the office?",
+    "reason": "Parking benefits and allowances are not specified in employee benefits or reimbursement policy.",
+    "should_abstain": true,
+    "expected_verdict": "INCORRECT",
+    "expected_status": "abstained"
   }
 ]
