@@ -1,0 +1,114 @@
+[
+  {
+    "id": "RET-001",
+    "question": "What is the deadline for submitting expense reimbursement claims?",
+    "category": "reimbursement",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "expected_chunk_ids": ["reimbursement_policy.txt_4"],
+    "relevant_passages": ["Expense claims must be submitted within 15 days of completing the business trip."]
+  },
+  {
+    "id": "RET-002",
+    "question": "What is the daily meal allowance limit for business expenses?",
+    "category": "reimbursement",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "expected_chunk_ids": ["reimbursement_policy.txt_4"],
+    "relevant_passages": ["Meal expenses are limited to INR 800 per day."]
+  },
+  {
+    "id": "RET-003",
+    "question": "What is the maximum hotel expense limit per night?",
+    "category": "reimbursement",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "expected_chunk_ids": ["reimbursement_policy.txt_4"],
+    "relevant_passages": ["Hotel expenses are limited to INR 4000 per night."]
+  },
+  {
+    "id": "RET-004",
+    "question": "How long does the finance department take to process approved expense claims?",
+    "category": "reimbursement",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "expected_chunk_ids": ["reimbursement_policy.txt_5"],
+    "relevant_passages": ["The finance department normally processes approved claims within 10 working days."]
+  },
+  {
+    "id": "RET-005",
+    "question": "Are original receipts required when submitting reimbursement claims?",
+    "category": "reimbursement",
+    "expected_sources": ["reimbursement_policy.txt"],
+    "expected_chunk_ids": ["reimbursement_policy.txt_4", "reimbursement_policy.txt_5"],
+    "relevant_passages": ["Employees must upload original receipts with every reimbursement claim."]
+  },
+  {
+    "id": "RET-006",
+    "question": "How many days of paid leave are employees entitled to per year?",
+    "category": "leave",
+    "expected_sources": ["leave_policy.txt"],
+    "expected_chunk_ids": ["leave_policy.txt_6"],
+    "relevant_passages": ["Employees are eligible for 24 days of paid leave per calendar year."]
+  },
+  {
+    "id": "RET-007",
+    "question": "How many days of annual leave can employees take annually?",
+    "category": "leave",
+    "expected_sources": ["leave_policy.txt"],
+    "expected_chunk_ids": ["leave_policy.txt_6"],
+    "relevant_passages": ["Employees can take up to 18 days of annual leave per year."]
+  },
+  {
+    "id": "RET-008",
+    "question": "When is a medical certificate required for sick leave?",
+    "category": "leave",
+    "expected_sources": ["leave_policy.txt"],
+    "expected_chunk_ids": ["leave_policy.txt_6"],
+    "relevant_passages": ["A medical certificate may be required when sick leave exceeds 2 consecutive working days."]
+  },
+  {
+    "id": "RET-009",
+    "question": "How many unused annual leave days can be carried forward to next year?",
+    "category": "leave",
+    "expected_sources": ["leave_policy.txt"],
+    "expected_chunk_ids": ["leave_policy.txt_7"],
+    "relevant_passages": ["Employees can carry forward a maximum of 5 unused annual leave days to the following calendar year."]
+  },
+  {
+    "id": "RET-010",
+    "question": "Can employees on probation take annual leave?",
+    "category": "leave",
+    "expected_sources": ["leave_policy.txt"],
+    "expected_chunk_ids": ["leave_policy.txt_8"],
+    "relevant_passages": ["Employees under probation can take sick leave and emergency leave but annual leave requires manager approval."]
+  },
+  {
+    "id": "RET-011",
+    "question": "How many days per week are employees allowed to work from home?",
+    "category": "wfh",
+    "expected_sources": ["work_from_home_policy.txt"],
+    "expected_chunk_ids": ["work_from_home_policy.txt_0"],
+    "relevant_passages": ["Employees can work from home up to 2 days per week."]
+  },
+  {
+    "id": "RET-012",
+    "question": "What are the standard working hours for employees working from home?",
+    "category": "wfh",
+    "expected_sources": ["work_from_home_policy.txt"],
+    "expected_chunk_ids": ["work_from_home_policy.txt_0"],
+    "relevant_passages": ["Employees working from home must remain available during normal working hours from 9:00 AM to 6:00 PM."]
+  },
+  {
+    "id": "RET-013",
+    "question": "What is the monthly remote internet allowance for eligible employees?",
+    "category": "benefits",
+    "expected_sources": ["employee_benefits.txt"],
+    "expected_chunk_ids": ["employee_benefits.txt_2"],
+    "relevant_passages": ["The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely."]
+  },
+  {
+    "id": "RET-014",
+    "question": "Who is covered under the company health insurance plan?",
+    "category": "benefits",
+    "expected_sources": ["employee_benefits.txt"],
+    "expected_chunk_ids": ["employee_benefits.txt_2"],
+    "relevant_passages": ["The health insurance plan covers the employee and eligible dependents."]
+  }
+]

@@ -1,8 +1,10 @@
 
-import json
 import re
 import logging
-import ollama
+
+from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_ollama import ChatOllama
 
 from app.retrieval.crag_types import Chunk, Config, Verdict
 
@@ -236,24 +238,29 @@ def _find_direct_evidence(question, context):
     return best_sentence
 
 
-def _ask_judge(question, context):
-    """Ask the local Ollama model to classify the evidence."""
-    response = ollama.chat(
-        model=MODEL_NAME,
-        messages=[
-            {
-                "role": "user",
-                "content": PROMPT.format(
-                    question=question,
-                    chunk=context,
-                ),
-            }
-        ],
+def get_grader_prompt() -> ChatPromptTemplate:
+    """Return the structured ChatPromptTemplate for LLM evidence grading."""
+    return ChatPromptTemplate.from_messages([("human", PROMPT)])
+
+
+def _get_grader_llm(model_name: str = MODEL_NAME) -> ChatOllama:
+    """Return a deterministic JSON-mode ChatOllama model."""
+    return ChatOllama(
+        model=model_name,
+        temperature=0,
         format="json",
-        options={"temperature": 0},
     )
 
-    return response["message"]["content"]
+
+def get_grader_chain(model_name: str = MODEL_NAME):
+    """Compose the LCEL JSON grader chain: Prompt | ChatOllama | JsonOutputParser."""
+    return get_grader_prompt() | _get_grader_llm(model_name) | JsonOutputParser()
+
+
+def _ask_judge(question, context):
+    """Compatibility helper returning the raw JSON string from the LLM judge."""
+    chain = get_grader_prompt() | _get_grader_llm(MODEL_NAME) | StrOutputParser()
+    return chain.invoke({"question": question, "chunk": context})
 
 
 def grade_chunk(question, chunk, cfg):
@@ -297,15 +304,16 @@ def grade_chunk(question, chunk, cfg):
 
         return chunk
 
-    # Use the LLM for semantic cases not covered by the simple check.
+    # Use the LLM via LCEL + JsonOutputParser for semantic cases not covered by rules.
     try:
-        raw = _ask_judge(question, chunk.text)
-        result = json.loads(raw)
+        result = get_grader_chain().invoke(
+            {"question": question, "chunk": chunk.text}
+        )
 
         if not isinstance(result, dict):
             raise ValueError("Grader response must be a JSON object")
 
-        label_text = result.get("label", "").strip().upper()
+        label_text = str(result.get("label", "")).strip().upper()
         quote = result.get("evidence_quote", "")
 
         if not isinstance(quote, str):
