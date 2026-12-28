@@ -98,5 +98,68 @@
     "expected_sources": ["employee_benefits.txt"],
     "supporting_quotes": ["The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely."],
     "should_abstain": false
+  },
+  {
+    "id": "ANS-011",
+    "question": "What happens to reimbursement claims submitted without supporting receipts?",
+    "category": "reimbursement_paraphrase",
+    "expected_answer": "Claims without supporting receipts may be rejected.",
+    "expected_answer_contains": ["rejected"],
+    "expected_sources": ["reimbursement_policy.txt"],
+    "supporting_quotes": ["Claims without supporting receipts may be rejected."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-012",
+    "question": "How many working days in advance should annual leave normally be requested?",
+    "category": "leave",
+    "expected_answer": "Leave should normally be requested at least 3 working days in advance.",
+    "expected_answer_contains": ["3"],
+    "expected_sources": ["leave_policy.txt"],
+    "supporting_quotes": ["Leave should normally be requested at least 3 working days in advance."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-013",
+    "question": "When is a medical certificate required for sick leave?",
+    "category": "leave",
+    "expected_answer": "A medical certificate may be required when sick leave exceeds 2 consecutive working days.",
+    "expected_answer_contains": ["2"],
+    "expected_sources": ["leave_policy.txt"],
+    "supporting_quotes": ["A medical certificate may be required when sick leave exceeds 2 consecutive working days."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-014",
+    "question": "What are the normal working hours when working from home?",
+    "category": "wfh",
+    "expected_answer": "Employees working from home must remain available during normal working hours from 9:00 AM to 6:00 PM.",
+    "expected_answer_contains": ["9:00", "6:00"],
+    "expected_sources": ["work_from_home_policy.txt"],
+    "supporting_quotes": ["Employees working from home must remain available during normal working hours from 9:00 AM to 6:00 PM."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-015",
+    "question": "When must departing employees return company equipment?",
+    "category": "benefits",
+    "expected_answer": "Employees who leave the company must return company equipment before their final working day.",
+    "expected_answer_contains": ["final working day"],
+    "expected_sources": ["employee_benefits.txt"],
+    "supporting_quotes": ["Employees who leave the company must return company equipment before their final working day."],
+    "should_abstain": false
+  },
+  {
+    "id": "ANS-016",
+    "question": "What is the monthly remote internet allowance compared to the daily meal expense limit?",
+    "category": "multi_hop",
+    "expected_answer": "The monthly remote internet allowance is INR 1000, and meal expenses are limited to INR 800 per day.",
+    "expected_answer_contains": ["1000", "800"],
+    "expected_sources": ["employee_benefits.txt", "reimbursement_policy.txt"],
+    "supporting_quotes": [
+      "The company provides a monthly internet allowance of INR 1000 for eligible employees working remotely.",
+      "Meal expenses are limited to INR 800 per day."
+    ],
+    "should_abstain": false
   }
 ]

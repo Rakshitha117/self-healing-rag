@@ -102,8 +102,9 @@ def _normalize(text):
 
 
 def _words(text):
-    """Extract normalized meaningful words."""
-    words = re.findall(r"[a-z]+|\d+", (text or "").casefold())
+    """Extract normalized meaningful words (ignoring PII redaction tokens)."""
+    cleaned = re.sub(r"\[REDACTED_[A-Z_]+\]", " ", text or "")
+    words = re.findall(r"[a-z]+|\d+", cleaned.casefold())
 
     normalized = []
 
